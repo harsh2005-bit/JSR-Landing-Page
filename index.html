@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact JSR - Your Trusted Betting App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #2C3E50;
+            --accent: #E74C3C;
+            --light: #ECF0F1;
+            --dark: #2C3E50;
+            --text: #34495E;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text);
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            max-width: 800px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+        }
+        
+        .brand-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            padding: 50px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .brand-section::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -30px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .features {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .feature i {
+            margin-right: 10px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .contact-section {
+            padding: 50px;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--dark);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .contact-methods {
+            margin-top: 40px;
+        }
+        
+        .contact-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .contact-card.whatsapp {
+            border-left-color: var(--primary);
+        }
+        
+        .contact-card.call {
+            border-left-color: #4285F4;
+        }
+        
+        .contact-card.email {
+            border-left-color: var(--accent);
+        }
+        
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .card-title i.fa-whatsapp {
+            color: var(--primary);
+        }
+        
+        .card-title i.fa-phone-alt {
+            color: #4285F4;
+        }
+        
+        .card-title i.fa-envelope {
+            color: var(--accent);
+        }
+        
+        .card-content {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #7f8c8d;
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .whatsapp-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .whatsapp-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .call-btn {
+            background: #4285F4;
+            color: white;
+        }
+        
+        .call-btn:hover {
+            background: #3367D6;
+            transform: translateY(-2px);
+        }
+        
+        .email-btn {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .email-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-item i {
+            width: 20px;
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .brand-section {
+                padding: 30px;
+            }
+            
+            .contact-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brand-section">
+            <div class="logo">JSR</div>
+            <div class="tagline">Your Trusted Betting App</div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>24/7 Customer Support</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Quick Response Time</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Expert Consultation</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h2 class="section-title">Get In Touch</h2>
+            <p>We'd love to hear from you! Choose your preferred contact method below.</p>
+            
+            <div class="contact-methods">
+                <div class="contact-card whatsapp">
+                    <h3 class="card-title">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp
+                    </h3>
+                    <p class="card-content">For instant messaging and quick responses</p>
+                    <a href="https://wa.me/447537175621?text=Hello%20JSR%20team,%20I%20would%20like%20to%20know%20more%20about%20your%20services" class="action-btn whatsapp-btn">
+                        Message Now
+                    </a>
+                </div>
+                
+                <div class="contact-card call">
+                    <h3 class="card-title">
+                        <i class="fas fa-phone-alt"></i>
+                        Call Us
+                    </h3>
+                    <p class="card-content">Speak directly with our representatives</p>
+                    <a href="tel:+917667024104" class="action-btn call-btn">
+                        Call Now
+                    </a>
+                </div>
+                
+                <div class="contact-card email">
+                    <h3 class="card-title">
+                        <i class="fas fa-envelope"></i>
+                        Email Us
+                    </h3>
+                    <p class="card-content">For detailed inquiries and documentation</p>
+                    <a href="mailto:jsrboss8055@gmail.com?subject=JSR%20Business%20Inquiry" class="action-btn email-btn">
+                        Send Email
+                    </a>
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <div class="info-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp: +44 7537175621</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Call: +91 7667024104</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email: jsrboss8055@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
